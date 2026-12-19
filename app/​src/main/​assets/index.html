@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GHOST Panal</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: #0d0f14;
+      color: #f3f4f6;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: #171a22;
+      border: 1px solid #2b3140;
+      border-radius: 14px;
+      padding: 24px;
+    }
+    h1 { margin: 0 0 8px; font-size: 22px; }
+    p { margin: 0 0 16px; color: #9ca3af; font-size: 14px; }
+    input, button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+    input {
+      background: #0d0f14;
+      color: #fff;
+      border: 1px solid #374151;
+      margin-bottom: 12px;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: 0;
+      font-weight: 600;
+    }
+    #msg { margin-top: 12px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>GHOST Panal</h1>
+    <p>กรอกรหัสเพื่อเข้าใช้งาน</p>
+    <input id="code" type="text" placeholder="GHOST-PANAL-4456" />
+    <button onclick="checkCode()">ยืนยัน</button>
+    <div id="msg"></div>
+  </div>
+  <script>
+    function checkCode() {
+      const val = document.getElementById("code").value.trim();
+      const msg = document.getElementById("msg");
+      if (val === "GHOST-PANAL-4456") {
+        msg.style.color = "#34d399";
+        msg.textContent = "ปลดล็อกสำเร็จ";
+      } else {
+        msg.style.color = "#f87171";
+        msg.textContent = "รหัสไม่ถูกต้อง";
+      }
+    }
+  </script>
+</body>
+</html>
