@@ -26,6 +26,9 @@ jobs:
           fi
           chmod +x ./gradlew
 
+      - name: Debug paths
+        run: pwd && ls -la && find . -maxdepth 4 -name "AndroidManifest.xml" || true
+
       - name: Build Debug APK
         run: ./gradlew assembleDebug --stacktrace
 
